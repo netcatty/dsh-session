@@ -92,7 +92,9 @@ test('client follows theme tokens and registers the expected slots', () => {
   assert.match(source, /全选当前/);
   assert.match(source, /batch-tags-append/);
   assert.match(source, /重试失败/);
-  assert.match(source, /子会话 \$\{childCount\}/);
+  assert.match(source, /tr\('子会话 \{count\}', \{ count: childCount \}\)/);
+  assert.match(source, /withLocale\(ManagerOverlay\)/);
+  assert.match(source, /inject: \['slots', 'locale'\]/);
   assert.match(source, /exportOne/);
   assert.match(source, /danger: true/);
   assert.match(source, /name: 'pencil'/);
