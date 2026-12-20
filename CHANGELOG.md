@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.12
+
+- 适配 DSH 0.3.0-rc.4：WebServer 路由改用传入的 owner `peer` 认证，保留旧宿主 `connection.admit` 回退；认证失败写入 warn 日志，不再静默吞掉原因。
+- 设置页改为注册 `settings.section`（「设置 → 会话管理」），保留旧 `settings.plugins.tab` 兼容 0.2.x。
+- 新建工作区「浏览目录」改为优先调用 `uiWorkspace.pickDirectory`，不可用时回退内置目录浏览，移除旧 `directoryFlow` 直接渲染适配。
+- 更新兼容性说明与静态测试。
+
 ## 0.2.11
 
 - 新增 `/session-trash`、`/session-restore`、`/session-purge` 三条 Host 命令：终端 UI（dsh-pi-tui 等）没有删除按钮时也能删除会话进回收站、还原和彻底删除；参数支持完整 id、短 id 前缀和标题关键词，命中多条时要求补全前缀。

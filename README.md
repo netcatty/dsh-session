@@ -69,8 +69,8 @@ Agent 预设迁移、批量操作与 Markdown 导出。
 ### 工作区管理
 
 - 工作区页展示名称、路径、会话数与目录状态；支持上移/下移排序、新建、重命名和移除工作区。
-- 新建时优先复用 DSH 官方 `sidebar.workspaces.directoryFlow` 目录选择器；不可用时回退
-  到内置列表（含上一级、返回、主目录、新建文件夹、显示隐藏文件）。
+- 新建时优先调用 `uiWorkspace.pickDirectory`（原生目录选择器）；不可用时回退到
+  内置列表（含上一级、返回、主目录、新建文件夹、显示隐藏文件）。
 - 移除注册默认保留目录与会话日志；可勾选「同时把会话移到回收站」，再清空回收站
   回收磁盘空间。
 
@@ -99,7 +99,7 @@ Agent 预设迁移、批量操作与 Markdown 导出。
 
 - 侧栏底部“会话管理”入口，`shell.overlay` 全屏管理窗口。
 - 会话头部动作：归档、收藏、待回看、标签 / 备注、复制 Session ID、删除。
-- 设置 → 内置插件 → “会话管理”页：版本、路径、会话 / 回收站 / 标记 / 数据量统计。
+- 设置 → “会话管理”页：版本、路径、会话 / 回收站 / 标记 / 数据量统计。
 - 所有颜色走 DSH 主题 token（`--dsw-alias-*`），跟随浅色、深色与第三方主题。
 - 弹窗支持 ESC 与点击遮罩关闭；批量操作逐条展示成功 / 失败 / 跳过。
 
@@ -215,5 +215,6 @@ Markdown 导出、标记版本冲突与损坏拒绝、UI 主题 token / slot 静
 
 ## 兼容性
 
-- DSH 0.2.x（`sessionPersistence`、`workspaceRegistry`、`connection`、`agentPresets`）。
+- DSH 0.2.x 与 0.3.x（`sessionPersistence`、`workspaceRegistry`、`connection`、`agentPresets`）；
+  0.3.0-rc.4 下路由认证使用 WebServer 传入的 `peer`，设置页注册 `settings.section`。
 - Node `^22.15.0 || >=24.0.0`（`node:zlib` 的 Zstandard 支持）。

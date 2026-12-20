@@ -7,6 +7,8 @@ const read = (name) => readFileSync(new URL(`../lib/${name}`, import.meta.url), 
 test('host API authenticates, serializes mutations and validates annotations', () => {
   const source = read('index.js');
   assert.match(source, /connection\.admit/);
+  assert.match(source, /handler: async \(req, res, peer\) =>/);
+  assert.match(source, /peer\?\.principal\?\.kind === 'owner'/);
   assert.match(source, /kind: 'prefix'/);
   assert.match(source, /expectedRevision/);
   assert.match(source, /archiveSession\(id, \{ stopActivity: false \}\)/);
@@ -50,7 +52,7 @@ test('client follows theme tokens and registers the expected slots', () => {
   for (const token of ['--dsw-alias-bg-overlay', '--dsw-alias-label-primary', '--dsw-alias-state-error-primary']) {
     assert.match(source, new RegExp(token));
   }
-  for (const slot of ['shell.overlay', 'sidebar.footer.action', 'conversation.session.header.actions', 'settings.plugins.tab']) {
+  for (const slot of ['shell.overlay', 'sidebar.footer.action', 'conversation.session.header.actions', 'settings.section', 'settings.plugins.tab']) {
     assert.match(source, new RegExp(`ctx\\.slots\\.inject\\('${slot.replace(/\./g, '\\.')}'`));
   }
   assert.match(source, /batch-annotations/);
@@ -77,8 +79,8 @@ test('client follows theme tokens and registers the expected slots', () => {
   assert.match(source, /isChild \? null/);
   assert.match(source, /TextPromptDialog/);
   assert.match(source, /pickDirectoryRef/);
+  assert.match(source, /await pickDirectoryRef\(\)/);
   assert.match(source, /WorkspaceCreateDialog/);
-  assert.match(source, /DirectoryFlowOverlay/);
   assert.match(source, /onPin/);
   assert.match(source, /onRename/);
   assert.match(source, /subscribeWorkspaceStateRef/);
@@ -96,8 +98,7 @@ test('client follows theme tokens and registers the expected slots', () => {
   assert.match(source, /exportOne/);
   assert.match(source, /danger: true/);
   assert.match(source, /name: 'pencil'/);
-  assert.match(source, /officialFlowRef/);
-  assert.match(source, /sidebar\.workspaces\.directoryFlow/);
+  assert.doesNotMatch(source, /officialFlowRef|DirectoryFlowOverlay/);
   assert.match(source, /WorkspaceRemoveDialog/);
   assert.match(source, /trashSessions/);
   assert.match(source, /浏览目录/);
