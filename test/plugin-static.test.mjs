@@ -79,7 +79,11 @@ test('client follows theme tokens and registers the expected slots', () => {
   assert.match(source, /isChild \? null/);
   assert.match(source, /TextPromptDialog/);
   assert.match(source, /pickDirectoryRef/);
-  assert.match(source, /await pickDirectoryRef\(\)/);
+  // 取消 / 抛错分流由行为测试覆盖；这里只检查接线和不再吞错成 null。
+  assert.match(source, /pickOrFallback\(pickDirectoryRef, \(\) => browse\(undefined\)\)/);
+  assert.match(source, /throw new Error\('目录选择器不可用'\)/);
+  assert.match(source, /return await workspace\.pickDirectory\(\);/);
+  assert.doesNotMatch(source, /try \{ return await workspace\?\.pickDirectory\?\.\(\) \?\? null; \} catch \{ return null; \}/);
   assert.match(source, /WorkspaceCreateDialog/);
   assert.match(source, /onPin/);
   assert.match(source, /onRename/);
